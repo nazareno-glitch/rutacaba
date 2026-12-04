@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RutaCABA Cloud – Control de Visitas en Calle</title>
+  <title>RutaCABA Cloud – Relevamiento PDV</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -20,10 +20,10 @@
     <div class="bg-white w-full max-w-md rounded-2xl shadow-lg border border-slate-200 p-6 space-y-5">
       <div class="text-center space-y-2">
         <div class="w-12 h-12 bg-indigo-600 text-white rounded-xl flex items-center justify-center mx-auto shadow-md">
-          <i data-lucide="map-pin" class="w-6 h-6"></i>
+          <i data-lucide="package-check" class="w-6 h-6"></i>
         </div>
         <h1 class="text-2xl font-bold tracking-tight text-slate-900">RutaCABA Cloud</h1>
-        <p class="text-sm text-slate-500">Sincronización en tiempo real entre oficina y calle</p>
+        <p class="text-sm text-slate-500">Relevamiento de productos en puntos de venta</p>
       </div>
 
       <div class="space-y-4">
@@ -34,13 +34,13 @@
               class="role-btn flex flex-col items-center justify-center p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-semibold text-sm transition">
               <i data-lucide="monitor" class="w-5 h-5 mb-1"></i>
               Supervisor
-              <span class="text-[11px] font-normal text-indigo-600/80">Crea campañas y carga</span>
+              <span class="text-[11px] font-normal text-indigo-600/80">Crea campañas y catálogo</span>
             </button>
             <button type="button" id="btnRoleVisitor" onclick="selectRole('visitor')"
               class="role-btn flex flex-col items-center justify-center p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-sm transition">
               <i data-lucide="smartphone" class="w-5 h-5 mb-1"></i>
               Visitador
-              <span class="text-[11px] font-normal text-slate-400">Registro en calle</span>
+              <span class="text-[11px] font-normal text-slate-400">Relevamiento en calle</span>
             </button>
           </div>
         </div>
@@ -88,7 +88,7 @@
   </div>
 
   <!-- APLICACIÓN PRINCIPAL -->
-  <div id="appScreen" class="hidden flex-1 flex flex-col max-w-3xl w-full mx-auto">
+  <div id="appScreen" class="hidden flex-1 flex flex-col max-w-4xl w-full mx-auto">
     <!-- HEADER -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-20 px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
@@ -120,28 +120,28 @@
       </div>
     </header>
 
-    <!-- MÉTRICAS DIARIAS Y GLOBALES -->
+    <!-- MÉTRICAS -->
     <section class="p-4 bg-white border-b border-slate-200 space-y-3">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-          <div class="text-[11px] font-medium text-slate-500">Avance Global</div>
-          <div id="statGlobal" class="text-lg font-bold text-slate-900 mt-0.5">0 / 0</div>
-          <div id="statGlobalPct" class="text-xs font-semibold text-indigo-600">0.0%</div>
+          <div id="labelStat1" class="text-[11px] font-medium text-slate-500">Avance Campaña</div>
+          <div id="stat1Main" class="text-lg font-bold text-slate-900 mt-0.5">0 / 0</div>
+          <div id="stat1Sub" class="text-xs font-semibold text-indigo-600">0.0%</div>
         </div>
         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-          <div class="text-[11px] font-medium text-slate-500">Visitas Hoy</div>
-          <div id="statToday" class="text-lg font-bold text-slate-900 mt-0.5">0</div>
-          <div id="statTodaySales" class="text-xs font-semibold text-emerald-600">0 ventas hoy</div>
+          <div id="labelStat2" class="text-[11px] font-medium text-slate-500">Relevados Hoy</div>
+          <div id="stat2Main" class="text-lg font-bold text-slate-900 mt-0.5">0</div>
+          <div id="stat2Sub" class="text-xs font-semibold text-emerald-600">0 abiertos</div>
         </div>
         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-          <div class="text-[11px] font-medium text-slate-500">Efectividad Venta</div>
-          <div id="statConversion" class="text-lg font-bold text-emerald-600 mt-0.5">0.0%</div>
-          <div class="text-[11px] text-slate-400">Sobre contactos reales</div>
+          <div id="labelStat3" class="text-[11px] font-medium text-slate-500">Presencia Promedio</div>
+          <div id="stat3Main" class="text-lg font-bold text-emerald-600 mt-0.5">0.0%</div>
+          <div id="stat3Sub" class="text-[11px] text-slate-400">Productos presentes</div>
         </div>
         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-          <div class="text-[11px] font-medium text-slate-500">Pendientes</div>
-          <div id="statPending" class="text-lg font-bold text-amber-600 mt-0.5">0</div>
-          <div id="statNoExist" class="text-[11px] text-slate-400">0 no existen</div>
+          <div id="labelStat4" class="text-[11px] font-medium text-slate-500">Pendientes</div>
+          <div id="stat4Main" class="text-lg font-bold text-amber-600 mt-0.5">0</div>
+          <div id="stat4Sub" class="text-[11px] text-slate-400">0 no existen</div>
         </div>
       </div>
 
@@ -150,20 +150,42 @@
         <div id="progressBar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
       </div>
 
-      <!-- PANEL EXCLUSIVO SUPERVISOR (CARGA DE EXCEL) -->
-      <div id="supervisorUploadPanel" class="hidden pt-2 border-t border-slate-100">
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 bg-indigo-50/70 border border-indigo-100 p-3 rounded-xl">
-          <div class="text-xs text-indigo-900">
-            <span class="font-semibold block">Cargar o reemplazar base de direcciones</span>
-            <span class="text-indigo-700/80">Subí tu archivo Excel (.xlsx, .xls) o CSV.</span>
+      <!-- PANEL EXCLUSIVO SUPERVISOR -->
+      <div id="supervisorPanel" class="hidden pt-3 border-t border-slate-100 space-y-3">
+        <!-- BOTONES DE CARGA EXCEL -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="flex items-center justify-between gap-2 bg-indigo-50/70 border border-indigo-100 p-3 rounded-xl">
+            <div class="text-xs text-indigo-900 min-w-0">
+              <span class="font-semibold block">1. Direcciones de Calle</span>
+              <span id="addrCountHint" class="text-indigo-700/80 block truncate">Subí Excel (.xlsx / .csv)</span>
+            </div>
+            <label class="cursor-pointer shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              <span>Subir Ruta</span>
+              <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleAddressUpload(event)" />
+            </label>
           </div>
-          <label class="cursor-pointer bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2.5 rounded-lg text-center shadow-sm transition flex items-center justify-center gap-1.5">
-            <i data-lucide="upload" class="w-4 h-4"></i>
-            <span>Subir Excel / CSV</span>
-            <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event)" />
-          </label>
+
+          <div class="flex items-center justify-between gap-2 bg-emerald-50/70 border border-emerald-100 p-3 rounded-xl">
+            <div class="text-xs text-emerald-950 min-w-0">
+              <span class="font-semibold block">2. Catálogo de Productos</span>
+              <span id="prodCountHint" class="text-emerald-700 block truncate">0 productos cargados</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="downloadCatalogTemplate()" title="Descargar plantilla de ejemplo"
+                class="p-2 bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-xs">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+              </button>
+              <label class="cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="package-plus" class="w-3.5 h-3.5"></i>
+                <span>Subir Catálogo</span>
+                <input id="catalogFileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleCatalogUpload(event)" />
+              </label>
+            </div>
+          </div>
         </div>
-        <div id="uploadProgressBox" class="hidden mt-2 space-y-1">
+
+        <div id="uploadProgressBox" class="hidden space-y-1">
           <div class="flex justify-between text-xs font-medium text-indigo-700">
             <span id="uploadProgressLabel">Subiendo registros a la nube...</span>
             <span id="uploadProgressPct">0%</span>
@@ -172,6 +194,22 @@
             <div id="uploadProgressBar" class="bg-indigo-600 h-full transition-all" style="width: 0%"></div>
           </div>
         </div>
+
+        <!-- RESUMEN POR VISITADOR -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Avance por Visitador</span>
+            <button type="button" onclick="toggleProductRanking()" id="btnToggleRanking"
+              class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+              <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
+              <span>Ver ranking productos</span>
+            </button>
+          </div>
+          <div id="visitorStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+          <!-- RANKING DE PRESENCIA POR PRODUCTO (COLAPSABLE) -->
+          <div id="productRankingBox" class="hidden mt-3 pt-3 border-t border-slate-200 space-y-1.5 max-h-60 overflow-y-auto"></div>
+        </div>
       </div>
     </section>
 
@@ -179,7 +217,7 @@
     <section class="p-4 space-y-3 bg-slate-50 sticky top-[61px] z-10 border-b border-slate-200/80">
       <div class="relative">
         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input id="searchInput" type="text" oninput="renderList()" placeholder="Buscar calle, altura, comercio o barrio..."
+        <input id="searchInput" type="text" oninput="renderList()" placeholder="Buscar calle, altura, comercio, barrio o visitador..."
           class="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none shadow-sm" />
         <button id="btnClearSearch" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -189,9 +227,8 @@
       <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
         <button onclick="setFilter('pending')" data-filter="pending" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white whitespace-nowrap">Pendientes</button>
         <button onclick="setFilter('all')" data-filter="all" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">Todas</button>
-        <button onclick="setFilter('venta')" data-filter="venta" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">Ventas</button>
-        <button onclick="setFilter('no_venta')" data-filter="no_venta" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">No Venta</button>
-        <button onclick="setFilter('volver')" data-filter="volver" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">Volver luego</button>
+        <button onclick="setFilter('relevado')" data-filter="relevado" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">Relevados</button>
+        <button onclick="setFilter('volver')" data-filter="volver" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">Cerrado / Volver</button>
         <button onclick="setFilter('no_existe')" data-filter="no_existe" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">No existe</button>
       </div>
     </section>
@@ -202,67 +239,104 @@
     </main>
   </div>
 
-  <!-- MODAL DE REGISTRO DE VISITA -->
-  <div id="visitModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-t-2xl sm:rounded-2xl shadow-xl p-5 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span id="modalBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600"></span>
-          <h3 id="modalAddress" class="text-lg font-bold text-slate-900 mt-1 leading-snug"></h3>
-          <p id="modalSub" class="text-xs text-slate-500 mt-0.5"></p>
+  <!-- MODAL DE RELEVAMIENTO DE COMERCIO Y PRODUCTOS -->
+  <div id="visitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-2xl h-[92vh] sm:h-auto sm:max-h-[90vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- CABECERA MODAL -->
+      <div class="p-4 border-b border-slate-200 flex items-start justify-between gap-3 bg-white shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="modalBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600"></span>
+            <a id="modalMapsLink" href="#" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:underline">
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+              <span>Google Maps</span>
+            </a>
+          </div>
+          <h3 id="modalAddress" class="text-base sm:text-lg font-bold text-slate-900 mt-1 leading-snug truncate"></h3>
+          <p id="modalSub" class="text-xs text-slate-500 truncate"></p>
         </div>
-        <button onclick="closeModal()" class="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg">
+        <button onclick="closeModal()" class="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <a id="modalMapsLink" href="#" target="_blank" rel="noopener"
-        class="flex items-center justify-center gap-2 w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition">
-        <i data-lucide="external-link" class="w-4 h-4"></i>
-        <span>Abrir ubicación en Google Maps</span>
-      </a>
+      <!-- CUERPO SCROLLEABLE MODAL -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- ESTADO DEL LOCAL -->
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">Estado del Comercio</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectStatus('relevado')" data-status="relevado"
+              class="status-option p-2.5 rounded-xl border-2 border-slate-200 text-center transition">
+              <div class="font-bold text-xs sm:text-sm text-emerald-700">Abierto / Relevado</div>
+              <div class="text-[10px] text-slate-500">Marcar productos</div>
+            </button>
+            <button type="button" onclick="selectStatus('volver')" data-status="volver"
+              class="status-option p-2.5 rounded-xl border-2 border-slate-200 text-center transition">
+              <div class="font-bold text-xs sm:text-sm text-amber-700">Cerrado / Volver</div>
+              <div class="text-[10px] text-slate-500">Sin atención</div>
+            </button>
+            <button type="button" onclick="selectStatus('no_existe')" data-status="no_existe"
+              class="status-option p-2.5 rounded-xl border-2 border-slate-200 text-center transition">
+              <div class="font-bold text-xs sm:text-sm text-slate-700">No existe</div>
+              <div class="text-[10px] text-slate-500">Local vacío / otro rubro</div>
+            </button>
+          </div>
+        </div>
 
-      <div class="space-y-2">
-        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider">Resultado de la visita</label>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="selectStatus('venta')" data-status="venta"
-            class="status-option p-3 rounded-xl border-2 border-slate-200 text-left hover:border-emerald-500 transition">
-            <div class="font-bold text-sm text-emerald-700">Venta</div>
-            <div class="text-[11px] text-slate-500">Pedido o cierre</div>
-          </button>
-          <button type="button" onclick="selectStatus('no_venta')" data-status="no_venta"
-            class="status-option p-3 rounded-xl border-2 border-slate-200 text-left hover:border-rose-500 transition">
-            <div class="font-bold text-sm text-rose-700">No Venta</div>
-            <div class="text-[11px] text-slate-500">Atendido sin cierre</div>
-          </button>
-          <button type="button" onclick="selectStatus('volver')" data-status="volver"
-            class="status-option p-3 rounded-xl border-2 border-slate-200 text-left hover:border-amber-500 transition">
-            <div class="font-bold text-sm text-amber-700">Volver luego</div>
-            <div class="text-[11px] text-slate-500">Cerrado / sin encargado</div>
-          </button>
-          <button type="button" onclick="selectStatus('no_existe')" data-status="no_existe"
-            class="status-option p-3 rounded-xl border-2 border-slate-200 text-left hover:border-slate-500 transition">
-            <div class="font-bold text-sm text-slate-700">No existe</div>
-            <div class="text-[11px] text-slate-500">Local vacío / dirección errónea</div>
-          </button>
+        <!-- SECCIÓN CHECKLIST PRODUCTOS -->
+        <div id="productChecklistSection" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Relevamiento de Productos</span>
+              <span id="modalProductCounter" class="ml-2 text-xs font-semibold text-indigo-600">0 / 0 marcados</span>
+            </div>
+            <button type="button" onclick="markRemainingAsNo()"
+              class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              Marcar restantes como NO
+            </button>
+          </div>
+
+          <!-- PESTAÑAS DE EMPRESAS PROVEEDORAS -->
+          <div id="companyTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <!-- LISTA DE PRODUCTOS -->
+          <div id="modalProductList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- OBSERVACIONES -->
+        <div>
+          <label for="modalNotes" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Observaciones (opcional)</label>
+          <input id="modalNotes" type="text" placeholder="Ej: Encargado pidió lista de precios, volver martes..."
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
         </div>
       </div>
 
-      <div>
-        <label for="modalNotes" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Observaciones (opcional)</label>
-        <input id="modalNotes" type="text" placeholder="Ej: Volver después de las 16hs, habló con encargado..."
-          class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
-      </div>
-
-      <div class="flex gap-2 pt-1">
+      <!-- PIE MODAL -->
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex gap-2 shrink-0">
         <button type="button" onclick="resetStatusToPending()" id="btnResetPending"
-          class="hidden px-3 py-3 text-xs font-semibold text-slate-500 hover:bg-slate-100 rounded-xl border border-slate-200">
-          Volver a Pendiente
+          class="hidden px-3 py-3 text-xs font-semibold text-slate-600 bg-white hover:bg-slate-100 rounded-xl border border-slate-200">
+          Pendiente
         </button>
         <button type="button" onclick="saveVisit()" id="btnSaveVisit"
           class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-sm transition">
-          Guardar Registro
+          Guardar Relevamiento
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ZOOM IMAGEN PRODUCTO -->
+  <div id="imageZoomModal" onclick="closeImageZoom()" class="hidden fixed inset-0 z-[60] bg-slate-900/85 flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <img id="zoomImgTag" src="" alt="Producto" class="w-full max-h-[65vh] object-contain bg-slate-100" />
+      <div class="p-3.5 flex items-center justify-between gap-2">
+        <div>
+          <div id="zoomImgCode" class="text-xs font-mono font-bold text-indigo-600"></div>
+          <div id="zoomImgDesc" class="text-sm font-semibold text-slate-900"></div>
+        </div>
+        <button onclick="closeImageZoom()" class="px-3 py-1.5 bg-slate-100 rounded-lg text-xs font-semibold text-slate-700">Cerrar</button>
       </div>
     </div>
   </div>
@@ -299,13 +373,29 @@
     let currentCampaign = '';
     let visitorName = '';
     let allItems = [];
+    let catalogProducts = [];
     let currentFilter = 'pending';
     let selectedItemId = null;
-    let selectedModalStatus = 'venta';
-    let unsubscribeSnapshot = null;
+    let selectedModalStatus = 'relevado';
+    let currentProductAnswers = {};
+    let activeCompanyTab = 'ALL';
+    let unsubscribeAddresses = null;
+    let unsubscribeCatalog = null;
 
-    if (window.lucide) {
-      lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
+
+    function normalizeImageUrl(rawUrl) {
+      if (!rawUrl) return '';
+      const url = String(rawUrl).trim();
+      const driveMatch1 = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch1 && driveMatch1[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch1[1]}&sz=w400`;
+      }
+      const driveMatch2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (url.includes('drive.google.com') && driveMatch2 && driveMatch2[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch2[1]}&sz=w400`;
+      }
+      return url;
     }
 
     window.togglePasswordVisibility = () => {
@@ -409,7 +499,7 @@
         currentCampaign = rawCode;
         visitorName = currentRole === 'supervisor' ? 'Supervisor' : selectedVisitor;
 
-        localStorage.setItem('rutacaba_session_v3', JSON.stringify({
+        localStorage.setItem('rutacaba_session_pdv_v1', JSON.stringify({
           role: currentRole,
           campaign: currentCampaign,
           visitorName
@@ -433,17 +523,30 @@
       document.getElementById('headerRoleBadge').textContent = currentRole === 'supervisor' ? 'Supervisor' : visitorName;
 
       if (currentRole === 'supervisor') {
-        document.getElementById('supervisorUploadPanel').classList.remove('hidden');
+        document.getElementById('supervisorPanel').classList.remove('hidden');
       } else {
-        document.getElementById('supervisorUploadPanel').classList.add('hidden');
+        document.getElementById('supervisorPanel').classList.add('hidden');
       }
 
-      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      if (unsubscribeAddresses) unsubscribeAddresses();
+      if (unsubscribeCatalog) unsubscribeCatalog();
+
+      const catRef = collection(db, 'campaigns', currentCampaign, 'products');
+      unsubscribeCatalog = onSnapshot(catRef, (snapshot) => {
+        catalogProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        catalogProducts.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+        const hint = document.getElementById('prodCountHint');
+        if (hint) hint.textContent = `${catalogProducts.length} productos cargados`;
+        updateStats();
+        renderList();
+      });
 
       const colRef = collection(db, 'campaigns', currentCampaign, 'addresses');
-      unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
+      unsubscribeAddresses = onSnapshot(colRef, (snapshot) => {
         allItems = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         allItems.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+        const addrHint = document.getElementById('addrCountHint');
+        if (addrHint) addrHint.textContent = allItems.length > 0 ? `${allItems.length} direcciones activas` : 'Subí Excel (.xlsx / .csv)';
         updateStats();
         renderList();
       }, (err) => {
@@ -453,8 +556,9 @@
     }
 
     window.logout = () => {
-      if (unsubscribeSnapshot) unsubscribeSnapshot();
-      localStorage.removeItem('rutacaba_session_v3');
+      if (unsubscribeAddresses) unsubscribeAddresses();
+      if (unsubscribeCatalog) unsubscribeCatalog();
+      localStorage.removeItem('rutacaba_session_pdv_v1');
       document.getElementById('passwordInput').value = '';
       document.getElementById('appScreen').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
@@ -468,29 +572,149 @@
       return `${y}-${m}-${d}`;
     }
 
+    function normalizeStatus(st) {
+      if (!st || st === 'pending') return 'pending';
+      if (st === 'venta' || st === 'no_venta' || st === 'relevado') return 'relevado';
+      return st;
+    }
+
     function updateStats() {
       const total = allItems.length;
-      const visited = allItems.filter(i => i.status && i.status !== 'pending');
+      const visited = allItems.filter(i => normalizeStatus(i.status) !== 'pending');
       const pending = total - visited.length;
-      const sales = allItems.filter(i => i.status === 'venta');
-      const noExist = allItems.filter(i => i.status === 'no_existe');
-      const realContacts = visited.length - noExist.length;
-
+      const noExist = allItems.filter(i => normalizeStatus(i.status) === 'no_existe');
       const todayStr = getTodayISO();
-      const todayVisited = visited.filter(i => i.visitDate === todayStr);
-      const todaySales = todayVisited.filter(i => i.status === 'venta');
 
-      const pct = total > 0 ? ((visited.length / total) * 100).toFixed(1) : '0.0';
-      const conv = realContacts > 0 ? ((sales.length / realContacts) * 100).toFixed(1) : '0.0';
+      if (currentRole === 'supervisor') {
+        const relevados = allItems.filter(i => normalizeStatus(i.status) === 'relevado');
+        const todayVisited = visited.filter(i => i.visitDate === todayStr);
+        const todayRelevados = relevados.filter(i => i.visitDate === todayStr);
 
-      document.getElementById('statGlobal').textContent = `${visited.length} / ${total}`;
-      document.getElementById('statGlobalPct').textContent = `${pct}% completado`;
-      document.getElementById('statToday').textContent = todayVisited.length;
-      document.getElementById('statTodaySales').textContent = `${todaySales.length} ventas hoy`;
-      document.getElementById('statConversion').textContent = `${conv}%`;
-      document.getElementById('statPending').textContent = pending;
-      document.getElementById('statNoExist').textContent = `${noExist.length} no existen`;
-      document.getElementById('progressBar').style.width = `${pct}%`;
+        let totalChecks = 0;
+        let yesChecks = 0;
+        relevados.forEach(item => {
+          const prods = item.products || {};
+          Object.values(prods).forEach(val => {
+            if (val === 'SI' || val === 'NO') {
+              totalChecks++;
+              if (val === 'SI') yesChecks++;
+            }
+          });
+        });
+
+        const pct = total > 0 ? ((visited.length / total) * 100).toFixed(1) : '0.0';
+        const presencePct = totalChecks > 0 ? ((yesChecks / totalChecks) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('labelStat1').textContent = 'Avance Global';
+        document.getElementById('stat1Main').textContent = `${visited.length} / ${total}`;
+        document.getElementById('stat1Sub').textContent = `${pct}% completado`;
+
+        document.getElementById('labelStat2').textContent = 'Visitados Hoy';
+        document.getElementById('stat2Main').textContent = todayVisited.length;
+        document.getElementById('stat2Sub').textContent = `${todayRelevados.length} relevados hoy`;
+
+        document.getElementById('labelStat3').textContent = 'Presencia Productos';
+        document.getElementById('stat3Main').textContent = `${presencePct}%`;
+        document.getElementById('stat3Sub').textContent = `${yesChecks} de ${totalChecks} marcas`;
+
+        document.getElementById('labelStat4').textContent = 'Pendientes';
+        document.getElementById('stat4Main').textContent = pending;
+        document.getElementById('stat4Sub').textContent = `${noExist.length} no existen`;
+        document.getElementById('progressBar').style.width = `${pct}%`;
+
+        renderVisitorBreakdown();
+        renderProductRanking();
+      } else {
+        const myVisited = visited.filter(i => i.visitor === visitorName);
+        const myRelevados = myVisited.filter(i => normalizeStatus(i.status) === 'relevado');
+        const myToday = myVisited.filter(i => i.visitDate === todayStr);
+        const pctGlobal = total > 0 ? ((visited.length / total) * 100).toFixed(1) : '0.0';
+
+        let myYes = 0;
+        let myTotalChecks = 0;
+        myRelevados.forEach(item => {
+          Object.values(item.products || {}).forEach(v => {
+            if (v === 'SI' || v === 'NO') {
+              myTotalChecks++;
+              if (v === 'SI') myYes++;
+            }
+          });
+        });
+        const myPresence = myTotalChecks > 0 ? ((myYes / myTotalChecks) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('labelStat1').textContent = 'Mis Relevamientos';
+        document.getElementById('stat1Main').textContent = myVisited.length;
+        document.getElementById('stat1Sub').textContent = `${myRelevados.length} locales abiertos`;
+
+        document.getElementById('labelStat2').textContent = 'Mis Visitas Hoy';
+        document.getElementById('stat2Main').textContent = myToday.length;
+        document.getElementById('stat2Sub').textContent = `Ruta global ${pctGlobal}%`;
+
+        document.getElementById('labelStat3').textContent = 'Presencia Hallada';
+        document.getElementById('stat3Main').textContent = `${myPresence}%`;
+        document.getElementById('stat3Sub').textContent = `${myYes} productos hallados`;
+
+        document.getElementById('labelStat4').textContent = 'Pendientes Ruta';
+        document.getElementById('stat4Main').textContent = pending;
+        document.getElementById('stat4Sub').textContent = `${noExist.length} no existen`;
+        document.getElementById('progressBar').style.width = `${pctGlobal}%`;
+      }
+    }
+
+    function renderVisitorBreakdown() {
+      const grid = document.getElementById('visitorStatsGrid');
+      if (!grid) return;
+      const todayStr = getTodayISO();
+      const names = ['Visitador 1', 'Visitador 2', 'Visitador 3', 'Visitador 4'];
+
+      grid.innerHTML = names.map(name => {
+        const items = allItems.filter(i => i.visitor === name && normalizeStatus(i.status) !== 'pending');
+        const rel = items.filter(i => normalizeStatus(i.status) === 'relevado').length;
+        const today = items.filter(i => i.visitDate === todayStr).length;
+        return `
+          <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+            <div class="text-xs font-bold text-slate-800">${name}</div>
+            <div class="text-sm font-bold text-indigo-600 mt-0.5">${items.length} <span class="text-[10px] font-normal text-slate-500">visitas</span></div>
+            <div class="text-[10px] text-slate-500">${rel} relevados • ${today} hoy</div>
+          </div>`;
+      }).join('');
+    }
+
+    window.toggleProductRanking = () => {
+      const box = document.getElementById('productRankingBox');
+      box.classList.toggle('hidden');
+    };
+
+    function renderProductRanking() {
+      const box = document.getElementById('productRankingBox');
+      if (!box) return;
+      if (catalogProducts.length === 0) {
+        box.innerHTML = '<div class="text-xs text-slate-400">Subí el catálogo de productos para ver el porcentaje de presencia por artículo.</div>';
+        return;
+      }
+
+      const relevados = allItems.filter(i => normalizeStatus(i.status) === 'relevado');
+      const totalRel = relevados.length;
+
+      const stats = catalogProducts.map(p => {
+        let countYes = 0;
+        relevados.forEach(item => {
+          if (item.products && item.products[p.code] === 'SI') countYes++;
+        });
+        const pct = totalRel > 0 ? ((countYes / totalRel) * 100).toFixed(1) : '0.0';
+        return { ...p, countYes, pct: parseFloat(pct), pctStr: pct };
+      }).sort((a, b) => b.pct - a.pct);
+
+      box.innerHTML = stats.map(p => `
+        <div class="flex items-center justify-between gap-2 text-xs bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+          <div class="min-w-0 truncate">
+            <span class="font-mono font-bold text-indigo-600">${escapeHtml(p.code)}</span>
+            <span class="text-slate-700 ml-1">${escapeHtml(p.description)}</span>
+            <span class="text-[10px] text-slate-400 ml-1">(${escapeHtml(p.company)})</span>
+          </div>
+          <div class="shrink-0 font-bold text-emerald-700">${p.countYes}/${totalRel} (${p.pctStr}%)</div>
+        </div>
+      `).join('');
     }
 
     window.setFilter = (f) => {
@@ -519,13 +743,13 @@
         container.innerHTML = `
           <div class="text-center py-12 px-4 bg-white rounded-2xl border border-dashed border-slate-300 space-y-2">
             <p class="text-sm font-semibold text-slate-700">Esta campaña todavía no tiene direcciones cargadas</p>
-            <p class="text-xs text-slate-500">${currentRole === 'supervisor' ? 'Usá el botón azul "Subir Excel / CSV" de arriba para cargar el listado.' : 'Pedile al Supervisor que cargue el Excel en el código ' + currentCampaign + '.'}</p>
+            <p class="text-xs text-slate-500">${currentRole === 'supervisor' ? 'Usá el botón "Subir Ruta" de arriba para cargar el listado de comercios.' : 'Pedile al Supervisor que cargue el Excel de direcciones en ' + currentCampaign + '.'}</p>
           </div>`;
         return;
       }
 
       let filtered = allItems.filter(item => {
-        const st = item.status || 'pending';
+        const st = normalizeStatus(item.status);
         if (currentFilter === 'pending' && st !== 'pending') return false;
         if (currentFilter !== 'all' && currentFilter !== 'pending' && st !== currentFilter) return false;
         if (!q) return true;
@@ -543,15 +767,19 @@
 
       const badges = {
         pending: '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">PENDIENTE</span>',
-        venta: '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">VENTA</span>',
-        no_venta: '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">NO VENTA</span>',
-        volver: '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">VOLVER LUEGO</span>',
+        relevado: '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">RELEVADO</span>',
+        volver: '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">CERRADO / VOLVER</span>',
         no_existe: '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">NO EXISTE</span>'
       };
 
       let html = visible.map(item => {
-        const st = item.status || 'pending';
+        const st = normalizeStatus(item.status);
         const subParts = [item.name, item.zone].filter(Boolean).join(' • ');
+        const yesCount = Object.values(item.products || {}).filter(v => v === 'SI').length;
+        const prodBadge = (st === 'relevado' && catalogProducts.length > 0)
+          ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${yesCount}/${catalogProducts.length} prod.</span>`
+          : '';
+
         const meta = st !== 'pending'
           ? `<div class="text-[11px] text-slate-400 mt-1">${item.visitDate || ''} ${item.visitTime || ''} ${item.visitor ? '• ' + item.visitor : ''} ${item.notes ? '— "' + item.notes + '"' : ''}</div>`
           : '';
@@ -559,8 +787,9 @@
         return `
           <div onclick="openModal('${item.id}')" class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 active:bg-slate-50 shadow-2xs cursor-pointer transition flex items-center justify-between gap-3">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 mb-1">
+              <div class="flex items-center flex-wrap gap-1.5 mb-1">
                 ${badges[st] || badges.pending}
+                ${prodBadge}
                 <span class="text-[11px] font-mono text-slate-400">#${(item.order ?? 0) + 1}</span>
               </div>
               <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(item.address || 'Sin dirección')}</div>
@@ -587,9 +816,12 @@
       const item = allItems.find(i => i.id === id);
       if (!item) return;
       selectedItemId = id;
-      selectedModalStatus = (item.status && item.status !== 'pending') ? item.status : 'venta';
+      const st = normalizeStatus(item.status);
+      selectedModalStatus = st !== 'pending' ? st : 'relevado';
+      currentProductAnswers = { ...(item.products || {}) };
+      activeCompanyTab = 'ALL';
 
-      document.getElementById('modalBadge').textContent = `Registro #${(item.order ?? 0) + 1}`;
+      document.getElementById('modalBadge').textContent = `Comercio #${(item.order ?? 0) + 1}`;
       document.getElementById('modalAddress').textContent = item.address || '';
       document.getElementById('modalSub').textContent = [item.name, item.zone].filter(Boolean).join(' • ');
       document.getElementById('modalNotes').value = item.notes || '';
@@ -597,11 +829,13 @@
       const query = encodeURIComponent(`${item.address}, Ciudad Autónoma de Buenos Aires, Argentina`);
       document.getElementById('modalMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${query}`;
 
-      const hasStatus = item.status && item.status !== 'pending';
-      document.getElementById('btnResetPending').classList.toggle('hidden', !hasStatus);
+      document.getElementById('btnResetPending').classList.toggle('hidden', st === 'pending');
 
       selectStatus(selectedModalStatus);
+      renderCompanyTabs();
+      renderProductChecklist();
       document.getElementById('visitModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
     };
 
     window.closeModal = () => {
@@ -620,7 +854,135 @@
           btn.classList.add('border-slate-200');
         }
       });
+
+      const checklistSec = document.getElementById('productChecklistSection');
+      if (st === 'relevado') {
+        checklistSec.classList.remove('hidden');
+      } else {
+        checklistSec.classList.add('hidden');
+      }
     };
+
+    function renderCompanyTabs() {
+      const tabsContainer = document.getElementById('companyTabs');
+      const companies = [...new Set(catalogProducts.map(p => p.company).filter(Boolean))];
+      const tabs = ['ALL', ...companies];
+
+      tabsContainer.innerHTML = tabs.map(comp => {
+        const label = comp === 'ALL' ? `Todos (${catalogProducts.length})` : comp;
+        const isActive = activeCompanyTab === comp;
+        return `
+          <button type="button" onclick="setCompanyTab('${escapeHtml(comp)}')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${isActive ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+            ${escapeHtml(label)}
+          </button>`;
+      }).join('');
+    }
+
+    window.setCompanyTab = (comp) => {
+      activeCompanyTab = comp;
+      renderCompanyTabs();
+      renderProductChecklist();
+    };
+
+    function updateProductCounter() {
+      const total = catalogProducts.length;
+      const answered = catalogProducts.filter(p => currentProductAnswers[p.code] === 'SI' || currentProductAnswers[p.code] === 'NO').length;
+      document.getElementById('modalProductCounter').textContent = `${answered} / ${total} marcados`;
+    }
+
+    window.setProductAnswer = (code, val) => {
+      if (currentProductAnswers[code] === val) {
+        delete currentProductAnswers[code];
+      } else {
+        currentProductAnswers[code] = val;
+      }
+      renderProductChecklist();
+    };
+
+    window.markRemainingAsNo = () => {
+      catalogProducts.forEach(p => {
+        if (!currentProductAnswers[p.code]) {
+          currentProductAnswers[p.code] = 'NO';
+        }
+      });
+      renderProductChecklist();
+    };
+
+    window.openImageZoom = (url, code, desc) => {
+      if (!url) return;
+      document.getElementById('zoomImgTag').src = url;
+      document.getElementById('zoomImgCode').textContent = code;
+      document.getElementById('zoomImgDesc').textContent = desc;
+      document.getElementById('imageZoomModal').classList.remove('hidden');
+    };
+
+    window.closeImageZoom = () => {
+      document.getElementById('imageZoomModal').classList.add('hidden');
+    };
+
+    function renderProductChecklist() {
+      const container = document.getElementById('modalProductList');
+      updateProductCounter();
+
+      if (catalogProducts.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            Todavía no hay productos cargados en esta campaña. El Supervisor debe subir el Excel de catálogo.
+          </div>`;
+        return;
+      }
+
+      const visible = activeCompanyTab === 'ALL'
+        ? catalogProducts
+        : catalogProducts.filter(p => p.company === activeCompanyTab);
+
+      container.innerHTML = visible.map(p => {
+        const ans = currentProductAnswers[p.code] || '';
+        const imgUrl = normalizeImageUrl(p.imageUrl);
+        const cardBorder = ans === 'SI'
+          ? 'border-emerald-400 bg-emerald-50/30'
+          : ans === 'NO'
+            ? 'border-rose-300 bg-rose-50/20'
+            : 'border-slate-200 bg-white';
+
+        const thumbHtml = imgUrl
+          ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.code)}" loading="lazy"
+               onclick="openImageZoom('${escapeHtml(imgUrl)}', '${escapeHtml(p.code)}', '${escapeHtml(p.description)}')"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               class="w-14 h-14 rounded-lg object-cover border border-slate-200 bg-slate-100 shrink-0 cursor-zoom-in" />
+             <div style="display:none" class="w-14 h-14 rounded-lg bg-slate-100 border border-slate-200 items-center justify-center text-slate-400 shrink-0">
+               <i data-lucide="package" class="w-5 h-5"></i>
+             </div>`
+          : `<div class="w-14 h-14 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 shrink-0">
+               <i data-lucide="package" class="w-5 h-5"></i>
+             </div>`;
+
+        return `
+          <div class="p-2.5 rounded-xl border ${cardBorder} flex items-center gap-3 transition">
+            ${thumbHtml}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-mono font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">${escapeHtml(p.code)}</span>
+                <span class="text-[10px] font-semibold text-slate-400 truncate">${escapeHtml(p.company)}</span>
+              </div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-900 mt-0.5 leading-tight line-clamp-2">${escapeHtml(p.description)}</div>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" onclick="setProductAnswer('${escapeHtml(p.code)}', 'SI')"
+                class="px-3 py-2 rounded-lg text-xs font-bold border transition ${ans === 'SI' ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white text-slate-600 border-slate-300 hover:border-emerald-500'}">
+                Tiene
+              </button>
+              <button type="button" onclick="setProductAnswer('${escapeHtml(p.code)}', 'NO')"
+                class="px-3 py-2 rounded-lg text-xs font-bold border transition ${ans === 'NO' ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-white text-slate-600 border-slate-300 hover:border-rose-500'}">
+                No
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
 
     window.saveVisit = async () => {
       if (!selectedItemId) return;
@@ -630,6 +992,7 @@
 
       await updateDoc(docRef, {
         status: selectedModalStatus,
+        products: selectedModalStatus === 'relevado' ? currentProductAnswers : {},
         notes: document.getElementById('modalNotes').value.trim(),
         visitDate: getTodayISO(),
         visitTime: timeStr,
@@ -644,6 +1007,7 @@
       const docRef = doc(db, 'campaigns', currentCampaign, 'addresses', selectedItemId);
       await updateDoc(docRef, {
         status: 'pending',
+        products: {},
         notes: '',
         visitDate: '',
         visitTime: '',
@@ -652,7 +1016,19 @@
       closeModal();
     };
 
-    window.handleFileUpload = async (event) => {
+    window.downloadCatalogTemplate = () => {
+      const sampleRows = [
+        { Codigo: 'EMP1-001', Empresa: 'Empresa 1', Descripcion: 'Producto ejemplo 1', Imagen_URL: 'https://drive.google.com/file/d/ID_DE_TU_IMAGEN/view?usp=sharing' },
+        { Codigo: 'EMP2-001', Empresa: 'Empresa 2', Descripcion: 'Producto ejemplo 2', Imagen_URL: '' },
+        { Codigo: 'EMP3-001', Empresa: 'Empresa 3', Descripcion: 'Producto ejemplo 3', Imagen_URL: '' }
+      ];
+      const ws = XLSX.utils.json_to_sheet(sampleRows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Catalogo');
+      XLSX.writeFile(wb, 'Plantilla_Catalogo_Productos.xlsx');
+    };
+
+    window.handleCatalogUpload = async (event) => {
       const file = event.target.files[0];
       if (!file) return;
 
@@ -661,7 +1037,68 @@
       const progressPct = document.getElementById('uploadProgressPct');
       const progressLabel = document.getElementById('uploadProgressLabel');
       progressBox.classList.remove('hidden');
-      progressLabel.textContent = 'Leyendo archivo Excel...';
+      progressLabel.textContent = 'Leyendo catálogo de productos...';
+      progressBar.style.width = '20%';
+      progressPct.textContent = '20%';
+
+      const data = await file.arrayBuffer();
+      const workbook = XLSX.read(data, { type: 'array' });
+      const sheet = workbook.Sheets[workbook.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+
+      if (rows.length === 0) {
+        alert('El archivo de catálogo está vacío.');
+        progressBox.classList.add('hidden');
+        return;
+      }
+
+      const headers = Object.keys(rows[0]);
+      const codeKey = headers.find(h => /cod|sku|id|art/i.test(h)) || headers[0];
+      const compKey = headers.find(h => /emp|marca|prov|fab|brand|company/i.test(h) && h !== codeKey) || headers[1] || '';
+      const descKey = headers.find(h => /desc|nom|prod|detalle|name/i.test(h) && h !== codeKey && h !== compKey) || headers[2] || headers[1] || '';
+      const imgKey = headers.find(h => /img|imag|foto|url|link|drive/i.test(h)) || '';
+
+      const colRef = collection(db, 'campaigns', currentCampaign, 'products');
+      const existing = await getDocs(colRef);
+      const delBatch = writeBatch(db);
+      existing.docs.forEach(d => delBatch.delete(d.ref));
+      await delBatch.commit();
+
+      const batch = writeBatch(db);
+      let validCount = 0;
+      rows.forEach((row, idx) => {
+        const code = String(row[codeKey] || '').trim();
+        if (!code) return;
+        validCount++;
+        const docId = `prod_${String(idx).padStart(3, '0')}`;
+        const docRef = doc(db, 'campaigns', currentCampaign, 'products', docId);
+        batch.set(docRef, {
+          order: idx,
+          code,
+          company: compKey ? String(row[compKey] || 'General').trim() : 'General',
+          description: descKey ? String(row[descKey] || '').trim() : code,
+          imageUrl: imgKey ? String(row[imgKey] || '').trim() : ''
+        });
+      });
+
+      await batch.commit();
+      progressBar.style.width = '100%';
+      progressPct.textContent = '100%';
+      progressLabel.textContent = `¡Catálogo listo! ${validCount} productos cargados.`;
+      setTimeout(() => progressBox.classList.add('hidden'), 3000);
+      event.target.value = '';
+    };
+
+    window.handleAddressUpload = async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const progressBox = document.getElementById('uploadProgressBox');
+      const progressBar = document.getElementById('uploadProgressBar');
+      const progressPct = document.getElementById('uploadProgressPct');
+      const progressLabel = document.getElementById('uploadProgressLabel');
+      progressBox.classList.remove('hidden');
+      progressLabel.textContent = 'Leyendo archivo Excel de direcciones...';
 
       const data = await file.arrayBuffer();
       const workbook = XLSX.read(data, { type: 'array' });
@@ -685,7 +1122,7 @@
       const nameKey = headers.find(h => /nombre|local|comercio|cliente|razon|name/i.test(h) && h !== addrKey) || '';
       const zoneKey = headers.find(h => /barrio|zona|localidad|comuna|zone/i.test(h) && h !== addrKey) || '';
 
-      progressLabel.textContent = 'Limpiando campaña anterior...';
+      progressLabel.textContent = 'Limpiando ruta anterior...';
       const colRef = collection(db, 'campaigns', currentCampaign, 'addresses');
       const existing = await getDocs(colRef);
       const existingDocs = existing.docs;
@@ -710,6 +1147,7 @@
             zone: zoneKey ? String(row[zoneKey] || '').trim() : '',
             raw: row,
             status: 'pending',
+            products: {},
             notes: '',
             visitDate: '',
             visitTime: '',
@@ -732,30 +1170,41 @@
       if (allItems.length === 0) return;
       const statusLabels = {
         pending: 'Pendiente',
-        venta: 'Venta',
-        no_venta: 'No Venta',
-        volver: 'Volver luego',
+        relevado: 'Relevado',
+        volver: 'Cerrado / Volver',
         no_existe: 'No existe'
       };
 
-      const exportRows = allItems.map(item => ({
-        ...(item.raw || { Direccion: item.address, Comercio: item.name, Zona: item.zone }),
-        Estado_Visita: statusLabels[item.status] || 'Pendiente',
-        Fecha_Visita: item.visitDate || '',
-        Hora_Visita: item.visitTime || '',
-        Visitador: item.visitor || '',
-        Observaciones: item.notes || ''
-      }));
+      const exportRows = allItems.map(item => {
+        const st = normalizeStatus(item.status);
+        const prods = item.products || {};
+        const productCols = {};
+        catalogProducts.forEach(p => {
+          const colHeader = `${p.code} (${p.company})`;
+          productCols[colHeader] = st === 'relevado' ? (prods[p.code] || '') : '';
+        });
+
+        return {
+          ...(item.raw || { Direccion: item.address, Comercio: item.name, Zona: item.zone }),
+          Estado_Comercio: statusLabels[st] || 'Pendiente',
+          Fecha_Visita: item.visitDate || '',
+          Hora_Visita: item.visitTime || '',
+          Visitador: item.visitor || '',
+          Observaciones: item.notes || '',
+          ...productCols
+        };
+      });
 
       const ws = XLSX.utils.json_to_sheet(exportRows);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Resultados');
-      XLSX.writeFile(wb, `${currentCampaign}_Resultados_${getTodayISO()}.xlsx`);
+      XLSX.utils.book_append_sheet(wb, ws, 'Relevamiento_PDV');
+      XLSX.writeFile(wb, `${currentCampaign}_Relevamiento_${getTodayISO()}.xlsx`);
     };
 
     localStorage.removeItem('rutacaba_session');
     localStorage.removeItem('rutacaba_session_v2');
-    const saved = localStorage.getItem('rutacaba_session_v3');
+    localStorage.removeItem('rutacaba_session_v3');
+    const saved = localStorage.getItem('rutacaba_session_pdv_v1');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
